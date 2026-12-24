@@ -1,0 +1,39 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "vmSize": {
+            "value": {
+                "type": "String",
+                "value": "Standard_D2s_v3"
+            }
+        },
+        "vmName": {
+            "value": {
+                "type": "String",
+                "value": "c"
+            }
+        },
+        "vmCount": {
+            "value": {
+                "type": "Int",
+                "value": 2
+            }
+        },
+        "adminUsername": {
+            "value": {
+                "type": "String",
+                "value": "DV-AZVM"
+            }
+        },
+        "adminPassword": {
+            "value": null
+        },
+        "virtualNetworkName": {
+            "value": {
+                "type": "String",
+                "value": "dv-az-vnet1"
+            }
+        }
+    }
+}

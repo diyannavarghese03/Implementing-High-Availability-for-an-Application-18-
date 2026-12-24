@@ -1,0 +1,105 @@
+Install-WindowsFeature -name Web-Server -IncludeManagementTools -IncludeAllSubFeature
+: iis instsll
+
+New-NetFirewallRule -DisplayName "Allow HTTP" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 80
+
+Test-NetConnection -ComputerName "DV-AZ-VM1" -Port 80
+
+
+
+Import-Module WebAdministration
+
+# 1. Configuration Parameters
+$siteName   = "loginuser"
+$folderPath = "C:\inetpub\wwwroot\loginuser"
+$sqlConnString = "Server=tcp:u4tti6mwod6xc.database.windows.net,1433;Initial Catalog=logindyadb;Persist Security Info=False;User ID=sqldb;Password=Password@123456;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;"
+
+# 2. Force Create the Directory if missing
+if (-not (Test-Path $folderPath)) { New-Item -ItemType Directory -Path $folderPath -Force }
+
+# 3. Clean up conflicting Default Site configurations
+if (Get-Website -Name "Default Web Site" -ErrorAction SilentlyContinue) {
+    Remove-Website -Name "Default Web Site"
+}
+if (Get-Website -Name $siteName -ErrorAction SilentlyContinue) {
+    Remove-Website -Name $siteName
+}
+
+# 4. Automate the website creation in IIS
+New-Website -Name $siteName -PhysicalPath $folderPath -Port 80 -Force
+Write-Host "IIS Site '$siteName' has been forced open on Port 80." -ForegroundColor Green
+
+# 5. AUTOMATE THE SQL CONNECTION OVERWRITE
+# This automatically handles editing the configuration file text for you
+$webConfigPath = Join-Path $folderPath "web.config"
+
+if (Test-Path $webConfigPath) {
+    [xml]$config = Get-Content $webConfigPath
+    $connNode = $config.configuration.connectionStrings.add | Where-Object { $_.name -eq "DefaultConnection" }
+    
+    if ($connNode) {
+        $connNode.connectionString = $sqlConnString
+        $config.Save($webConfigPath)
+        Write-Host "web.config connection strings updated dynamically!" -ForegroundColor Green
+    }
+} else {
+    # If no web.config file exists, we generate a fresh baseline file automatically
+    $defaultConfig = @"
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <connectionStrings>
+    <add name="DefaultConnection" connectionString="$sqlConnString" providerName="System.Data.SqlClient" />
+  </connectionStrings>
+  <system.webServer>
+    <directoryBrowse enabled="false" />
+  </system.webServer>
+</configuration>
+"@
+    Out-File -FilePath $webConfigPath -InputObject $defaultConfig -Encoding utf8
+    Write-Host "Created a missing web.config file with valid Azure SQL strings!" -ForegroundColor Yellow
+}
+
+# 6. Cycle the web processes to launch live
+Restart-Service W3SVC
+Write-Host "IIS Refreshed. Testing layout connectivity..." -ForegroundColor Cyan
+
+
+
+Invoke-WebRequest -Uri "http://localhost" -UseBasicParsing
+  404 error
+
+
+
+Write-Host "Downloading the official .NET 8.0 Hosting Bundle..." -ForegroundColor Cyan
+
+# 1. Securely fetch the installer asset directly from Microsoft's servers
+$hostingBundleUrl = "https://microsoft.com"
+$installerPath = "C:\dotnet-hosting-installer.exe"
+Invoke-WebRequest -Uri $hostingBundleUrl -OutFile $installerPath -UserAgent "Mozilla/5.0"
+
+Write-Host "Installing hosting bundle components (this will take about 1 minute)..." -ForegroundColor Yellow
+
+# 2. Run the installation silently without requiring interaction
+Start-Process -FilePath $installerPath -ArgumentList "/quiet /norestart" -Wait
+
+Write-Host "Installation completed! Restarting IIS to apply the new hosting configurations..." -ForegroundColor Green
+
+# 3. Completely flush and restart the IIS background engine
+& iisreset
+ .net install cyandeeeeee gguysssss
+
+
+
+Get-ChildItem -Path "C:\inetpub\wwwroot\loginuser"
+ inside any sub filder:  anekil
+
+
+
+
+
+Invoke-WebRequest -Uri "http://localhost/login.html" -UseBasicParsing
+
+
+
+
+status k 200 done

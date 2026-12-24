@@ -1,0 +1,12 @@
+﻿NAME,TYPE,LOCATION,RESOURCE LINK
+"contoso-nic0","Network Interface","East US","https://portal.azure.com#resource/subscriptions/0320a5fb-b8a8-4d30-8504-ed026a2e2e44/resourceGroups/dvazure/providers/Microsoft.Network/networkInterfaces/contoso-nic0"
+"contoso-nic1","Network Interface","East US","https://portal.azure.com#resource/subscriptions/0320a5fb-b8a8-4d30-8504-ed026a2e2e44/resourceGroups/dvazure/providers/Microsoft.Network/networkInterfaces/contoso-nic1"
+"dv-az-vm0","Virtual machine","East US","https://portal.azure.com#resource/subscriptions/0320a5fb-b8a8-4d30-8504-ed026a2e2e44/resourceGroups/DVAZURE/providers/Microsoft.Compute/virtualMachines/DV-AZ-VM0"
+"dv-az-vm0_disk1_0a077a3d7b15404b84aa8b62b24a8f03","Disk","East US","https://portal.azure.com#resource/subscriptions/0320a5fb-b8a8-4d30-8504-ed026a2e2e44/resourceGroups/DVAZURE/providers/Microsoft.Compute/disks/dv-az-vm0_disk1_0a077a3d7b15404b84aa8b62b24a8f03"
+"dv-az-vm1","Virtual machine","East US","https://portal.azure.com#resource/subscriptions/0320a5fb-b8a8-4d30-8504-ed026a2e2e44/resourceGroups/DVAZURE/providers/Microsoft.Compute/virtualMachines/DV-AZ-VM1"
+"dv-az-vm1_disk1_3c4e1d15761c4fbe88088593c27812aa","Disk","East US","https://portal.azure.com#resource/subscriptions/0320a5fb-b8a8-4d30-8504-ed026a2e2e44/resourceGroups/DVAZURE/providers/Microsoft.Compute/disks/dv-az-vm1_disk1_3c4e1d15761c4fbe88088593c27812aa"
+"dv-az-vnet1","Virtual network","East US","https://portal.azure.com#resource/subscriptions/0320a5fb-b8a8-4d30-8504-ed026a2e2e44/resourceGroups/dvazure/providers/Microsoft.Network/virtualNetworks/dv-az-vnet1"
+"dv-az-vnet1-bastion","Bastion","East US","https://portal.azure.com#resource/subscriptions/0320a5fb-b8a8-4d30-8504-ed026a2e2e44/resourceGroups/dvazure/providers/Microsoft.Network/bastionHosts/dv-az-vnet1-bastion"
+"dv-az-vnet1-IPv4","Public IP address","East US","https://portal.azure.com#resource/subscriptions/0320a5fb-b8a8-4d30-8504-ed026a2e2e44/resourceGroups/dvazure/providers/Microsoft.Network/publicIPAddresses/dv-az-vnet1-IPv4"
+"logindyadb (u4tti6mwod6xc/logindyadb)","SQL database","East US","https://portal.azure.com#resource/subscriptions/0320a5fb-b8a8-4d30-8504-ed026a2e2e44/resourceGroups/dvazure/providers/Microsoft.Sql/servers/u4tti6mwod6xc/databases/logindyadb"
+"u4tti6mwod6xc","SQL server","East US","https://portal.azure.com#resource/subscriptions/0320a5fb-b8a8-4d30-8504-ed026a2e2e44/resourceGroups/dvazure/providers/Microsoft.Sql/servers/u4tti6mwod6xc"
